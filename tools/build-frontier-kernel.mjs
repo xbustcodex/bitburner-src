@@ -7,7 +7,7 @@ function rust(args) {
   const p=spawnSync("rustc", args, {stdio:"inherit"});
   if(p.error||p.status!==0)throw Error("Rust build failed: "+(p.error??p.status));
 }
-rust(["--edition=2024","--target=wasm32-unknown-unknown","--crate-type=cdylib","-C","opt-level=s","-C","panic=abort",src,"-o",dest]);
+rust(["--edition=2024","--target=wasm32-unknown-unknown","--crate-type=cdylib","-C","opt-level=s","-C","panic=abort","-C","strip=symbols","-C","lto=fat","-C","codegen-units=1",src,"-o",dest]);
 const bytes=readFileSync(dest);
 const {instance}=await WebAssembly.instantiate(bytes);
 const fn=instance.exports.frontier_strength;
