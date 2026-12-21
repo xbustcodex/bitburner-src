@@ -1,3 +1,4 @@
+// Modified for the personal Relay Frontier expansion.
 import { packager } from "@electron/packager";
 import { spawn } from "node:child_process";
 import { cp, mkdir, rm } from "node:fs/promises";
@@ -43,7 +44,7 @@ async function copyFiles() {
 /** @satisfies {Partial<import("@electron/packager").Options>} */
 const commonPackagerOptions = {
   dir: ".package",
-  name: "bitburner",
+  name: "bitburner-extended",
   out: ".build",
   overwrite: true,
   appCopyright: "Copyright (C) 2026 Bitburner",
@@ -53,7 +54,7 @@ async function packageWin() {
   await packager({
     ...commonPackagerOptions,
     platform: "win32",
-    arch: ["x64", "arm64"],
+    arch: ["x64"],
     icon: ".package/icon.ico",
     asar: {
       unpack: "**/node_modules/@catloversg/steamworks.js/**/*.{dll,node}",
