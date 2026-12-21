@@ -1,7 +1,17 @@
+// Modified for the personal Relay Frontier expansion.
 /* eslint-disable no-process-exit */
 /* eslint-disable @typescript-eslint/no-var-requires */
 const { app, dialog, BrowserWindow, ipcMain, protocol, net, shell } = require("electron");
 
+// Personal expansion: separate profile and no Steam integration.
+app.setName("Bitburner Extended");
+const profileArg = process.argv.find((arg) => arg.startsWith("--profile-dir="));
+const profilePath = profileArg
+  ? require("path").resolve(profileArg.slice("--profile-dir=".length))
+  : require("path").join(app.getPath("appData"), "Bitburner Extended");
+require("fs").mkdirSync(profilePath, { recursive: true });
+app.setPath("userData", profilePath);
+if (!process.argv.includes("--no-steam")) process.argv.push("--no-steam");
 const log = require("electron-log");
 log.catchErrors();
 
