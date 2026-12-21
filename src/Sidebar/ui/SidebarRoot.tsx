@@ -1,3 +1,4 @@
+// Modified for the personal Relay Frontier expansion.
 import React, { useMemo, useCallback, useState, useEffect, useRef } from "react";
 import { styled, Theme, CSSObject } from "@mui/material/styles";
 import { makeStyles } from "tss-react/mui";
@@ -390,6 +391,7 @@ export function SidebarRoot(props: { page: Page }): React.ReactElement {
               count: augmentationCount,
             },
             { key_: Page.Hacknet, icon: AccountTreeIcon },
+            { key_: Page.RelayFrontier, icon: ShareIcon },
             canOpenSleeves && { key_: Page.Sleeves, icon: PeopleAltIcon },
             canOpenGrafting && { key_: Page.Grafting, icon: BiotechIcon },
           ]}
