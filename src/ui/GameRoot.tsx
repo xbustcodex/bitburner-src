@@ -1,3 +1,4 @@
+// Modified for the personal Relay Frontier expansion.
 import React, { useEffect, useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { Theme } from "@mui/material/styles";
@@ -79,6 +80,7 @@ import { ErrorModal } from "../ErrorHandling/ErrorModal";
 import { DWRoot } from "../DarkNet/DWRoot";
 import { DocumentationPopUp } from "../Documentation/ui/DocumentationPopUp";
 import { CustomPage } from "./CustomPage";
+import { ExpansionRoot } from "../PersonalExpansion/ExpansionRoot";
 import { Settings } from "../Settings/Settings";
 
 const htmlLocation = location;
@@ -316,6 +318,10 @@ export function GameRoot(): React.ReactElement {
     }
     case Page.RecentErrors: {
       mainPage = <ActiveScriptsRoot page={SimplePage.RecentErrors} />;
+      break;
+    }
+    case Page.RelayFrontier: {
+      mainPage = <ExpansionRoot />;
       break;
     }
     case Page.Hacknet: {
