@@ -27,7 +27,7 @@ Verification: local engine 9/9; shed PC engine 9/9, native Rust 1/1, WebAssembly
 
 ## Remaining
 - More varied interactive missions and narrative, visual map links and animation, further economy and AI behavior balance.
-- Real private multiplayer is not implemented; all rival/faction simulation is local and no network listener is installed. A private LAN mode would require separate server, authentication, synchronized game state and testing.
+- Optional separate private two-player tactical arena implemented: authoritative rounds, seat tokens, one-hour room expiry and a browser interface. Default is loopback only; use an explicitly selected assigned private IPv4 address for LAN. Rooms are in-memory, no campaign sync and no Internet hosting; use only on a trusted LAN (HTTP, not TLS). No firewall or router changes. Run `node tools/frontier-arena-server.mjs` and open `http://127.0.0.1:48820`; run `node --test tools/frontier-arena-server.test.mjs` for five tests. Native in-game multiplayer UI and multiplayer campaign sync remain future work.
 - Rust currently powers one small calculation. Additional Rust modules should be justified by profiling and tested against the TypeScript fallback.
 - Desktop launch and regression verification needed after packaging; the new profile is separate and existing original saves can be manually exported/imported through Bitburner's existing UI.
 
