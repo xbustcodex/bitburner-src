@@ -23,12 +23,20 @@ npm.cmd run electron-win
 ```
 Kernel generation embeds compiled bytes in src/PersonalExpansion/kernel.generated.ts; do not commit the generated binary content. Build outputs in .app, .package and .build.
 
-Verification: local engine 9/9; shed PC engine 9/9, native Rust 1/1, WebAssembly parity 2,000 cases. Windows package/runtime verification in progress at time of this commit.
+Verification on the shed PC: engine 9/9; native Rust 1/1; WebAssembly parity 2,000 cases; private arena 5/5; TypeScript check passed; production webpack compiled with three bundle-size warnings; Windows x64 package built and launched. Smoke profile confirmed Relay Frontier dashboard, Rust / WebAssembly runtime, contracts page and v2 localStorage. Normal launch without debug port confirmed. Electron npm installation reported two dependency advisories (one moderate, one high), not remediated. Package source 5f46d2bb19d5b7e6eae08777c90c70a3a6e08024; subsequent commits include separate arena and smaller-kernel build tooling.
+
+Shed executable: `G:\\PersonalGames\\Bitburner-Extended\\.build\\bitburner-extended-win32-x64\\bitburner-extended.exe`
+
+Executable SHA256: `88C34AAEBEFD01B89D2D670A35016379E7FE9FC95AC98A92D378F1D4B6571208`
+
+ASAR SHA256: `9C1ADCE860A220EF5E4D943A3B36C7F982B7FFCC3BDF76378AA8D36420A9D793`
+
+Desktop shortcuts: Bitburner Extended - Relay Frontier; Relay Frontier - Private Arena. Profile: `G:\\PersonalGames\\Bitburner-Extended-Data`.
 
 ## Remaining
 - More varied interactive missions and narrative, visual map links and animation, further economy and AI behavior balance.
 - Optional separate private two-player tactical arena implemented: authoritative rounds, seat tokens, one-hour room expiry and a browser interface. Default is loopback only; use an explicitly selected assigned private IPv4 address for LAN. Rooms are in-memory, no campaign sync and no Internet hosting; use only on a trusted LAN (HTTP, not TLS). No firewall or router changes. Run `node tools/frontier-arena-server.mjs` and open `http://127.0.0.1:48820`; run `node --test tools/frontier-arena-server.test.mjs` for five tests. Native in-game multiplayer UI and multiplayer campaign sync remain future work.
 - Rust currently powers one small calculation. Additional Rust modules should be justified by profiling and tested against the TypeScript fallback.
-- Desktop launch and regression verification needed after packaging; the new profile is separate and existing original saves can be manually exported/imported through Bitburner's existing UI.
+- Desktop startup smoke test passed; broader base-game regression and longer playtesting are still needed. The new profile is separate and existing original saves can be manually exported/imported through Bitburner's existing UI.
 
 Broad genre references: InjuredAndroid, AndroGoat, OWASP MASTG Hacking Playground and Hackerz Online's public feature descriptions. No third-party source or game assets incorporated.
