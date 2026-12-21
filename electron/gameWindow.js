@@ -1,3 +1,4 @@
+// Modified for the personal Relay Frontier expansion.
 /* eslint-disable @typescript-eslint/no-var-requires */
 const { app, dialog, shell, BrowserWindow } = require("electron");
 const utils = require("./utils");
@@ -11,7 +12,7 @@ const openDevtools = process.argv.includes("--dev");
 
 async function createWindow(killall) {
   const setStopProcessHandler = global.app_handlers.stopProcess;
-  app.setAppUserModelId("Bitburner");
+  app.setAppUserModelId("Bitburner.Extended");
 
   let icon;
   if (process.platform == "linux") {
@@ -24,7 +25,7 @@ async function createWindow(killall) {
     icon,
     show: false,
     backgroundColor: "#000000",
-    title: "Bitburner",
+    title: "Bitburner Extended — Relay Frontier",
     autoHideMenuBar: storage.isMenuHideEnabled(),
     x: tracker.state.x,
     y: tracker.state.y,
