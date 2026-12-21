@@ -1,3 +1,4 @@
+// Modified for the personal Relay Frontier expansion.
 export enum ToastVariant {
   SUCCESS = "success",
   WARNING = "warning",
@@ -24,6 +25,7 @@ export enum SimplePage {
   Gang = "Gang",
   Go = "IPvGO Subnet",
   Hacknet = "Hacknet",
+  RelayFrontier = "Relay Frontier",
   Infiltration = "Infiltration",
   Milestones = "Milestones",
   Grafting = "Grafting",
